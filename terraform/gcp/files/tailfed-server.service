@@ -1,0 +1,32 @@
+[Unit]
+Description=tailfed-server OpenID Connect provider
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+WatchdogSec=30
+ExecStart=/usr/local/bin/tailfed-server --config /etc/tailfed-server/config.yml --json
+Restart=on-failure
+RestartSec=5
+
+User=tailfed-server
+DynamicUser=true
+StateDirectory=tailfed-server
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -62,7 +62,7 @@ resource "google_compute_instance" "server" {
     enable-oslogin         = "TRUE"
     block-project-ssh-keys = "TRUE"
 
-    startup-script = file("${path.module}/files/startup.sh")
+    startup-script = templatefile("${path.module}/files/startup.sh", { files = "${path.module}/files" })
 
     tailfed-config        = jsonencode(local.settings)
     tailfed-artifacts-url = local.artifacts_url

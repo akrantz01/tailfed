@@ -1,0 +1,9 @@
+[Unit]
+Description=Re-run the startup script when instance metadata changes
+
+[Path]
+PathChanged=/var/lib/tailfed-server-update/etag
+Unit=google-startup-scripts.service
+
+[Install]
+WantedBy=paths.target

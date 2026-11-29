@@ -1,0 +1,29 @@
+[Unit]
+Description=Watch instance metadata for changes
+After=network-online.target google-startup-scripts.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/tailfed-server-update
+Restart=always
+RestartSec=5
+
+DynamicUser=true
+StateDirectory=tailfed-server-update
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
