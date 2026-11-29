@@ -146,7 +146,7 @@ cat > /etc/systemd/system/tailfed-server-update.path << 'EOF'
 Description=Re-run the startup script when instance metadata changes
 
 [Path]
-PathChanged=/var/lib/private/tailfed-server-update/etag
+PathChanged=/var/lib/tailfed-server-update/etag
 Unit=google-startup-scripts.service
 
 [Install]
@@ -157,9 +157,8 @@ systemctl daemon-reload
 systemctl enable tailfed-server.service
 systemctl restart tailfed-server.service
 
-install -d -m 0700 /var/lib/private
-install -d -m 0755 /var/lib/private/tailfed-server-update
-printf '%s\n' "${etag}" > /var/lib/private/tailfed-server-update/installed
+install -d -m 0755 /var/lib/tailfed-server-update
+printf '%s\n' "${etag}" > /var/lib/tailfed-server-update/installed
 
 systemctl enable --now tailfed-server-update.path
 systemctl enable tailfed-server-update.service
