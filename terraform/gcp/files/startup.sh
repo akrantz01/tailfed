@@ -95,7 +95,7 @@ if [[ -n "${installed}" && "${installed}" != "${etag}" ]]; then
 fi
 
 while true; do
-  headers="$(curl -fsS -o /dev/null -D - -H "Metadata-Flavor: Google" "${url}&last_etag=${etag:-NONE}")" || {
+  headers="$(curl -fsS -o /dev/null -D - -H "Metadata-Flavor: Google" "${url}&last_etag=${etag:-0}")" || {
     sleep 5
     continue
   }
