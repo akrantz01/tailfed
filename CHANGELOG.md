@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0](https://github.com/akrantz01/tailfed/compare/v2.0.0...v2.1.0) (2026-11-29)
+
+
+### Features
+
+* **terraform:** make server auto-update ([#24](https://github.com/akrantz01/tailfed/issues/24)) ([cbbbb72](https://github.com/akrantz01/tailfed/commit/cbbbb72afa0639b1ebcf9eaeefec8d81b96fd3cb))
+
+
+### Bug Fixes
+
+* **terraform:** loosen google provider version constraint in module ([#22](https://github.com/akrantz01/tailfed/issues/22)) ([cb45ec9](https://github.com/akrantz01/tailfed/commit/cb45ec9a58cb59866bde7ca31326cc21359ca491))
+
 ## [2.0.0](https://github.com/akrantz01/tailfed/compare/v1.2.0...v2.0.0) (2026-11-21)
 
 
