@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  OPENTOFU_VERSION: 1.11.6
+  OPENTOFU_VERSION: 1.13.10
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
   TF_VAR_state_bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
