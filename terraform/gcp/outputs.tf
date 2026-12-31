@@ -9,12 +9,12 @@ output "zone" {
 }
 
 output "service_account_email" {
-  value       = google_service_account.server.email
+  value       = local.service_account.email
   description = "The email of the VM's service account"
 }
 
 output "service_account_unique_id" {
-  value       = google_service_account.server.unique_id
+  value       = local.service_account.unique_id
   description = "The subject of the VM's identity tokens, used when configuring a Tailscale federated identity (issuer: https://accounts.google.com)"
 }
 

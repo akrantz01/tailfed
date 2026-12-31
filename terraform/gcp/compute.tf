@@ -1,3 +1,10 @@
+locals {
+  service_account = var.service_account != null ? var.service_account : {
+    email     = google_service_account.server.email
+    unique_id = google_service_account.server.unique_id
+  }
+}
+
 resource "google_service_account" "server" {
   project      = var.project
   account_id   = "${var.name}-server"
@@ -5,6 +12,10 @@ resource "google_service_account" "server" {
   description  = "Identity for the tailfed-server VM, exchanged for Tailscale auth keys via workload identity federation"
 
   depends_on = [google_project_service.services]
+
+  lifecycle {
+    enabled = var.service_account == null
+  }
 }
 
 resource "google_compute_instance" "server" {
@@ -54,7 +65,7 @@ resource "google_compute_instance" "server" {
   }
 
   service_account {
-    email  = google_service_account.server.email
+    email  = local.service_account.email
     scopes = ["cloud-platform"]
   }
 

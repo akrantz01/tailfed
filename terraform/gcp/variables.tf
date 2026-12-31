@@ -130,6 +130,18 @@ variable "disk_size" {
   }
 }
 
+variable "service_account" {
+  type = object({
+    email     = string
+    unique_id = string
+  })
+  default     = null
+  description = <<-EOT
+    An existing service account to run the VM as, e.g. a `google_service_account` resource. Creates
+    one when unset
+  EOT
+}
+
 variable "ssh_via_iap" {
   type        = bool
   default     = false

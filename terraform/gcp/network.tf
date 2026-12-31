@@ -35,7 +35,7 @@ resource "google_compute_firewall" "iap_ssh" {
 
   direction               = "INGRESS"
   source_ranges           = [each.value]
-  target_service_accounts = [google_service_account.server.email]
+  target_service_accounts = [local.service_account.email]
 
   allow {
     protocol = "tcp"
